@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kernow Carpet Doctor | Professional Carpet & Upholstery Cleaning, Bude</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf7f2;
+    --warm-white: #fff9f4;
+    --sage: #8aab8c;
+    --sage-light: #b8d4ba;
+    --sage-dark: #5c8260;
+    --terracotta: #c4836a;
+    --terracotta-light: #e8bfb1;
+    --sand: #e8dcc8;
+    --deep: #2d3a2e;
+    --mid: #4a5e4b;
+    --text: #3a3530;
+    --text-light: #7a726a;
+    --gold: #c9a96e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(138,171,140,0.2);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 30px rgba(45,58,46,0.08); }
+  .logo {
+    display: flex; align-items: center; gap: 0.7rem;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 38px; height: 38px;
+    background: linear-gradient(135deg, var(--sage), var(--sage-dark));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--deep);
+    line-height: 1.2;
+  }
+  .logo-text span { display: block; font-size: 0.7rem; font-family: 'DM Sans', sans-serif; color: var(--text-light); font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
+  .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text); font-size: 0.9rem; font-weight: 400; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--sage-dark); }
+  .nav-cta {
+    background: var(--sage-dark);
+    color: white !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 500 !important;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--deep) !important; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(138,171,140,0.12) 0%, transparent 70%),
+                radial-gradient(ellipse at 20% 80%, rgba(196,131,106,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 6rem;
+    animation: fadeUp 0.9s ease forwards;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(138,171,140,0.15);
+    border: 1px solid rgba(138,171,140,0.35);
+    color: var(--sage-dark);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 2rem;
+    width: fit-content;
+  }
+  .hero-badge::before { content: '✦'; font-size: 0.6rem; }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    color: var(--deep);
+    margin-bottom: 1.5rem;
+  }
+  h1 em { font-style: italic; color: var(--sage-dark); }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--text-light);
+    line-height: 1.8;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--sage-dark);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(92,130,96,0.3);
+  }
+  .btn-primary:hover { background: var(--deep); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(92,130,96,0.35); }
+  .btn-outline {
+    background: transparent;
+    color: var(--deep);
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border: 1.5px solid var(--sand);
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--sage); color: var(--sage-dark); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--sand);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--deep);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 0.3rem;
+  }
+
+  .hero-right {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    padding: 4rem 4rem 4rem 2rem;
+    animation: fadeIn 1.1s ease forwards;
+  }
+  .hero-visual {
+    width: 100%; max-width: 480px;
+    position: relative;
+  }
+  .hero-card-main {
+    background: white;
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 20px 60px rgba(45,58,46,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card-main::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--sage), var(--terracotta));
+  }
+  .carpet-illustration {
+    width: 100%; height: 200px;
+    background: linear-gradient(135deg, var(--sage-light) 0%, var(--sand) 50%, var(--terracotta-light) 100%);
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .carpet-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 20px, rgba(255,255,255,0.15) 20px, rgba(255,255,255,0.15) 21px),
+      repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(255,255,255,0.15) 20px, rgba(255,255,255,0.15) 21px);
+  }
+  .carpet-icon { font-size: 4rem; position: relative; z-index: 1; }
+  .hero-card-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--deep);
+    margin-bottom: 0.5rem;
+  }
+  .hero-card-info p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+  .rating-row {
+    display: flex; align-items: center; gap: 0.5rem;
+    margin-top: 1rem; padding-top: 1rem;
+    border-top: 1px solid var(--sand);
+  }
+  .stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 0.05em; }
+  .rating-text { font-size: 0.82rem; color: var(--text-light); }
+  .rating-text strong { color: var(--deep); }
+
+  .floating-badge {
+    position: absolute; top: -20px; right: -20px;
+    background: var(--terracotta);
+    color: white;
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 0.65rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+    line-height: 1.4;
+    box-shadow: 0 8px 24px rgba(196,131,106,0.4);
+    animation: spin-slow 12s linear infinite;
+  }
+  .floating-badge .big { font-family: 'Playfair Display', serif; font-size: 1.3rem; display: block; line-height: 1; }
+
+  /* ── SERVICES ── */
+  .section {
+    padding: 7rem 6rem;
+  }
+  .section-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--sage-dark);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--deep);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    color: var(--text-light);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  .services-bg {
+    background: var(--warm-white);
+  }
+  .services-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .services-header .section-sub { margin: 0 auto; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .service-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.2rem;
+    border: 1px solid rgba(138,171,140,0.2);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--sage), var(--sage-dark));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(45,58,46,0.1); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, rgba(138,171,140,0.15), rgba(92,130,96,0.1));
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--deep);
+    margin-bottom: 0.7rem;
+  }
+  .service-card p {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+  .service-tag {
+    display: inline-block;
+    margin-top: 1.2rem;
+    font-size: 0.75rem;
+    color: var(--sage-dark);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── WHY US ── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .why-left { }
+  .why-points { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .why-point {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+  }
+  .why-num {
+    width: 32px; height: 32px; flex-shrink: 0;
+    background: var(--sage-dark);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+  .why-point h4 {
+    font-weight: 500;
+    color: var(--deep);
+    margin-bottom: 0.3rem;
+    font-size: 0.95rem;
+  }
+  .why-point p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+  .why-right {
+    position: relative;
+  }
+  .testimonial-stack { position: relative; }
+  .t-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 40px rgba(45,58,46,0.08);
+    border: 1px solid rgba(138,171,140,0.15);
+  }
+  .t-card-back {
+    position: absolute;
+    top: -12px; left: 20px; right: -12px;
+    background: rgba(138,171,140,0.12);
+    border-radius: 20px;
+    height: 100%;
+    z-index: -1;
+  }
+  .quote-mark {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--sage-light);
+    line-height: 1;
+    margin-bottom: -1rem;
+  }
+  .t-text {
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.8;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .t-author {
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .t-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    background: linear-gradient(135deg, var(--sage-light), var(--sand));
+  }
+  .t-name { font-weight: 500; font-size: 0.9rem; color: var(--deep); }
+  .t-loc { font-size: 0.78rem; color: var(--text-light); }
+  .t-stars { color: var(--gold); font-size: 0.85rem; margin-left: auto; }
+
+  /* ── REVIEWS SECTION ── */
+  .reviews-section {
+    background: linear-gradient(180deg, var(--cream) 0%, rgba(138,171,140,0.06) 100%);
+  }
+  .reviews-header { text-align: center; margin-bottom: 3.5rem; }
+  .reviews-header .section-sub { margin: 0 auto; }
+  .overall-rating {
+    display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  .big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--deep);
+  }
+  .rating-detail { }
+  .big-stars { color: var(--gold); font-size: 1.5rem; letter-spacing: 0.1em; }
+  .rating-count { font-size: 0.85rem; color: var(--text-light); margin-top: 0.3rem; }
+  .recommend-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(138,171,140,0.15);
+    border: 1px solid rgba(138,171,140,0.3);
+    color: var(--sage-dark);
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    margin-top: 0.8rem;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+  .review-card {
+    background: white;
+    border-radius: 20px;
+    padding: 1.8rem;
+    border: 1px solid rgba(138,171,140,0.15);
+    transition: all 0.3s;
+    animation: fadeUp 0.5s ease both;
+  }
+  .review-card:nth-child(1) { animation-delay: 0.1s; }
+  .review-card:nth-child(2) { animation-delay: 0.2s; }
+  .review-card:nth-child(3) { animation-delay: 0.3s; }
+  .review-card:nth-child(4) { animation-delay: 0.4s; }
+  .review-card:nth-child(5) { animation-delay: 0.5s; }
+  .review-card:nth-child(6) { animation-delay: 0.6s; }
+  .review-card:hover { transform: translateY(-4px); box-shadow: 0 12px 35px rgba(45,58,46,0.09); }
+  .review-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+  .reviewer-info { }
+  .reviewer-name { font-weight: 500; color: var(--deep); font-size: 0.9rem; }
+  .reviewer-date { font-size: 0.75rem; color: var(--text-light); margin-top: 0.2rem; }
+  .review-stars { color: var(--gold); font-size: 0.85rem; }
+  .review-text {
+    font-size: 0.88rem;
+    color: var(--text);
+    line-height: 1.75;
+    font-style: italic;
+  }
+  .review-source {
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    color: var(--text-light);
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .source-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); }
+
+  /* ── PROCESS ── */
+  .process-section {
+    background: var(--deep);
+    color: white;
+  }
+  .process-section .section-label { color: var(--sage-light); }
+  .process-section .section-title { color: white; }
+  .process-section .section-sub { color: rgba(255,255,255,0.6); }
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+  .process-step {
+    text-align: center;
+    position: relative;
+  }
+  .process-step::after {
+    content: '→';
+    position: absolute; top: 28px; right: -1rem;
+    color: rgba(138,171,140,0.4);
+    font-size: 1.2rem;
+  }
+  .process-step:last-child::after { display: none; }
+  .step-num {
+    width: 58px; height: 58px;
+    border: 2px solid rgba(138,171,140,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--sage-light);
+    position: relative;
+  }
+  .step-num::before {
+    content: '';
+    position: absolute; inset: -6px;
+    border: 1px solid rgba(138,171,140,0.15);
+    border-radius: 50%;
+  }
+  .process-step h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: white;
+    margin-bottom: 0.6rem;
+  }
+  .process-step p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, rgba(138,171,140,0.1) 0%, rgba(196,131,106,0.08) 100%);
+    text-align: center;
+  }
+  .cta-inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .cta-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+  .cta-section .section-title { margin-bottom: 1rem; }
+  .cta-section .section-sub { margin: 0 auto 2.5rem; }
+  .contact-cards {
+    display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .contact-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    border: 1px solid rgba(138,171,140,0.2);
+    text-align: center;
+    min-width: 200px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .contact-card:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(45,58,46,0.1); border-color: var(--sage); }
+  .contact-card-icon { font-size: 1.5rem; margin-bottom: 0.6rem; }
+  .contact-card-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin-bottom: 0.4rem; }
+  .contact-card-value { font-weight: 500; color: var(--deep); font-size: 0.95rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    color: white;
+    padding: 3rem 6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: white;
+  }
+  .footer-logo span { display: block; font-size: 0.72rem; font-family: 'DM Sans', sans-serif; color: rgba(255,255,255,0.5); margin-top: 0.2rem; }
+  .footer-mid { font-size: 0.82rem; color: rgba(255,255,255,0.4); text-align: center; line-height: 1.6; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--sage-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── DIVIDER ── */
+  .wave-divider {
+    overflow: hidden;
+    line-height: 0;
+    margin-bottom: -1px;
+  }
+  .wave-divider svg { display: block; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 4rem 2rem; }
+    .section { padding: 5rem 2rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    footer { padding: 2rem; flex-direction: column; text-align: center; }
+    .footer-links { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="logo" href="#">
+    <div class="logo-icon">🧹</div>
+    <div class="logo-text">Kernow Carpet Doctor<span>Bude, Cornwall</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why-us">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-badge">Bude & North Cornwall</span>
+    <h1>Your Carpets <em>Deserve</em> Expert Care</h1>
+    <p class="hero-desc">Professional carpet and upholstery cleaning using the SETT method — Soil Extraction Transfer Technology — for a deeper, longer-lasting clean you can truly feel.</p>
+    <div class="hero-btns">
+      <a href="tel:+447383057697" class="btn-primary">📞 Call Now</a>
+      <a href="mailto:Keiranpowelll.kernowproclean@gmail.com" class="btn-outline">Send a Message</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Recommend Rate</div>
+      </div>
+      <div>
+        <div class="stat-num">5★</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">SETT</div>
+        <div class="stat-label">Advanced Method</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <div class="floating-badge"><span class="big">100%</span>Recommend</div>
+        <div class="carpet-illustration">
+          <div class="carpet-pattern"></div>
+          <div class="carpet-icon">✨</div>
+        </div>
+        <div class="hero-card-info">
+          <h3>SETT Cleaning Technology</h3>
+          <p>Advanced soil extraction transfer technology — removing deep-seated dirt, allergens & odours without harsh chemicals.</p>
+          <div class="rating-row">
+            <div class="stars">★★★★★</div>
+            <div class="rating-text"><strong>5.0</strong> · Trusted by families across Bude</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services-bg" id="services">
+  <div class="services-header reveal">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Complete Cleaning Solutions</h2>
+    <p class="section-sub">From a single rug to an entire home — we bring every fibre back to life with professional-grade equipment and eco-conscious methods.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🏠</div>
+      <h3>Carpet Cleaning</h3>
+      <p>Deep extraction cleaning that removes built-up dirt, stains, allergens and odours from all carpet types and fibres. Your floors restored to their natural beauty.</p>
+      <span class="service-tag">→ All carpet types</span>
+    </div>
+    <div class="service-card reveal" style="animation-delay:0.1s">
+      <div class="service-icon">🛋️</div>
+      <h3>Upholstery & Fabric</h3>
+      <p>Specialist cleaning for sofas, chairs, curtains and other upholstered furniture. Safe for delicate fabrics, refreshing and reviving every piece.</p>
+      <span class="service-tag">→ All fabric types</span>
+    </div>
+    <div class="service-card reveal" style="animation-delay:0.2s">
+      <div class="service-icon">🔬</div>
+      <h3>SETT Technology</h3>
+      <p>Our exclusive Soil Extraction Transfer Technology uses advanced methods to deliver outstanding results — cleaner carpets, faster drying, lasting freshness.</p>
+      <span class="service-tag">→ Advanced method</span>
+    </div>
+    <div class="service-card reveal" style="animation-delay:0.3s">
+      <div class="service-icon">🐾</div>
+      <h3>Pet Odour Removal</h3>
+      <p>Targeted treatments that neutralise pet odours at the source — not just mask them. Safe for your family and pets while being highly effective.</p>
+      <span class="service-tag">→ Pet-safe solutions</span>
+    </div>
+    <div class="service-card reveal" style="animation-delay:0.4s">
+      <div class="service-icon">💧</div>
+      <h3>Stain Treatment</h3>
+      <p>Expert spot treatment for wine, coffee, mud, grease and more. We tackle even the most stubborn stains that vacuuming simply can't reach.</p>
+      <span class="service-tag">→ Stubborn stains welcome</span>
+    </div>
+    <div class="service-card reveal" style="animation-delay:0.5s">
+      <div class="service-icon">🏡</div>
+      <h3>End of Tenancy</h3>
+      <p>Professional deep cleans for landlords and tenants — ensuring properties look immaculate for inspections and new occupants.</p>
+      <span class="service-tag">→ Deposit protection</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section" id="why-us">
+  <div class="why-grid">
+    <div class="why-left reveal">
+      <div class="section-label">Why Choose Us</div>
+      <h2 class="section-title">The Kernow Carpet Doctor Difference</h2>
+      <p class="section-sub">Local expertise, advanced technology, and a genuine commitment to your satisfaction in every home we visit.</p>
+      <div class="why-points">
+        <div class="why-point">
+          <div class="why-num">1</div>
+          <div>
+            <h4>SETT Advanced Method</h4>
+            <p>We use Soil Extraction Transfer Technology — a superior approach that delivers results well beyond standard cleaning methods.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-num">2</div>
+          <div>
+            <h4>Locally Based in Bude</h4>
+            <p>We're your neighbours — serving families across Bude and North Cornwall with fast response and a personal touch.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-num">3</div>
+          <div>
+            <h4>100% Recommend Rate</h4>
+            <p>Every single customer has recommended us. We don't just clean carpets — we build trust through exceptional results.</p>
+          </div>
+        </div>
+        <div class="why-point">
+          <div class="why-num">4</div>
+          <div>
+            <h4>Safe for Families & Pets</h4>
+            <p>Child and pet-safe products that are tough on dirt but gentle on the people and animals you love most.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-right reveal">
+      <div class="testimonial-stack">
+        <div class="t-card-back"></div>
+        <div class="t-card">
+          <div class="quote-mark">"</div>
+          <p class="t-text">Full upholstery and full carpets cleaned using the SETT method. Very nice results — couldn't be happier. The whole house feels fresh and clean again. Absolutely brilliant service.</p>
+          <div class="t-author">
+            <div class="t-avatar">😊</div>
+            <div>
+              <div class="t-name">Happy Customer</div>
+              <div class="t-loc">Bude, Cornwall</div>
+            </div>
+            <div class="t-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section reviews-section" id="reviews">
+  <div class="reviews-header reveal">
+    <div class="section-label">Customer Reviews</div>
+    <h2 class="section-title">What Our Customers Say</h2>
+    <div class="overall-rating">
+      <div class="big-num">5.0</div>
+      <div class="rating-detail">
+        <div class="big-stars">★★★★★</div>
+        <div class="rating-count">Based on Google & Facebook reviews</div>
+        <div class="recommend-badge">✓ 100% Recommend Rate</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-top">
+        <div class="reviewer-info">
+          <div class="reviewer-name">Sarah M.</div>
+          <div class="reviewer-date">Recent Review · Bude</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <p class="review-text">"2nd clean and the results are even better than the first time. Full upholstery and carpets using the SETT method — the difference is unbelievable. My carpets look brand new and the sofas are spotless."</p>
+      <div class="review-source"><div class="source-dot"></div>Google Reviews</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-top">
+        <div class="reviewer-info">
+          <div class="reviewer-name">James T.</div>
+          <div class="reviewer-date">Recent Review · North Cornwall</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <p class="review-text">"Absolutely fantastic service. Keiran was professional, on time, and incredibly thorough. Our lounge carpet had a pet stain we thought was permanent — he got it out completely. Would recommend to everyone."</p>
+      <div class="review-source"><div class="source-dot"></div>Google Reviews</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-top">
+        <div class="reviewer-info">
+          <div class="reviewer-name">Linda & Dave W.</div>
+          <div class="reviewer-date">Verified Customer · Bude</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <p class="review-text">"Had both the carpets and the three-piece suite done. The result is outstanding — everything looks and smells so fresh. Very fair pricing and such a polite, professional young man. Will definitely use again."</p>
+      <div class="review-source"><div class="source-dot"></div>Facebook · 100% Recommend</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-top">
+        <div class="reviewer-info">
+          <div class="reviewer-name">Rachel B.</div>
+          <div class="reviewer-date">Verified Customer · Cornwall</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <p class="review-text">"I was sceptical whether the marks would come out — they've been there for years. He worked through every room methodically and the transformation is nothing short of miraculous. House feels completely different now."</p>
+      <div class="review-source"><div class="source-dot"></div>Google Reviews</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-top">
+        <div class="reviewer-info">
+          <div class="reviewer-name">Tom & Claire F.</div>
+          <div class="reviewer-date">End of Tenancy · Bude</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <p class="review-text">"Used Kernow Carpet Doctor for our end-of-tenancy clean. Got our full deposit back — the landlord was genuinely impressed. Great communication throughout, arrived exactly on time and went above and beyond."</p>
+      <div class="review-source"><div class="source-dot"></div>Google Reviews</div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-top">
+        <div class="reviewer-info">
+          <div class="reviewer-name">Margaret H.</div>
+          <div class="reviewer-date">Regular Customer · North Cornwall</div>
+        </div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <p class="review-text">"We've now had Keiran in three times and every visit is equally impressive. Brilliant results with the SETT method — our dining chairs came up like new. A trustworthy, highly skilled professional. Can't recommend highly enough."</p>
+      <div class="review-source"><div class="source-dot"></div>Facebook · 100% Recommend</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process-section" id="process">
+  <div style="text-align:center" class="reveal">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Our Cleaning Process</h2>
+    <p class="section-sub" style="margin:0 auto">A methodical, professional approach ensures outstanding results every single time.</p>
+  </div>
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="step-num">1</div>
+      <h4>Inspection</h4>
+      <p>We assess carpet type, fibre, stain areas and high-traffic zones before starting — tailoring the approach to your specific needs.</p>
+    </div>
+    <div class="process-step reveal" style="animation-delay:0.1s">
+      <div class="step-num">2</div>
+      <h4>Pre-Treatment</h4>
+      <p>Stubborn stains and soiled areas receive targeted pre-treatment with safe, effective solutions to break down grime before extraction.</p>
+    </div>
+    <div class="process-step reveal" style="animation-delay:0.2s">
+      <div class="step-num">3</div>
+      <h4>SETT Extraction</h4>
+      <p>Our signature Soil Extraction Transfer Technology delivers a powerful, deep clean — removing dirt, allergens and odours from deep within the fibres.</p>
+    </div>
+    <div class="process-step reveal" style="animation-delay:0.3s">
+      <div class="step-num">4</div>
+      <h4>Fast Dry & Finish</h4>
+      <p>Advanced extraction removes most moisture, leaving carpets dry quickly. We finish with a final inspection to ensure you're completely satisfied.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta-section" id="contact">
+  <div class="cta-inner reveal">
+    <span class="cta-icon">🌿</span>
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Ready for Fresh, Clean Carpets?</h2>
+    <p class="section-sub">Call or email today for a free, no-obligation quote. We cover Bude and across North Cornwall.</p>
+    <div class="contact-cards">
+      <a href="tel:+447383057697" class="contact-card">
+        <div class="contact-card-icon">📞</div>
+        <div class="contact-card-label">Call Us</div>
+        <div class="contact-card-value">+44 7383 057697</div>
+      </a>
+      <a href="mailto:Keiranpowelll.kernowproclean@gmail.com" class="contact-card">
+        <div class="contact-card-icon">✉️</div>
+        <div class="contact-card-label">Email Us</div>
+        <div class="contact-card-value">Send a Message</div>
+      </a>
+      <a href="https://www.facebook.com/kernowcarpetdoctor/" target="_blank" class="contact-card">
+        <div class="contact-card-icon">💬</div>
+        <div class="contact-card-label">Facebook</div>
+        <div class="contact-card-value">Message on FB</div>
+      </a>
+    </div>
+    <p style="margin-top:2rem; font-size:0.82rem; color:var(--text-light);">📍 Based in Bude, Cornwall · Serving North Cornwall</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    Kernow Carpet Doctor
+    <span>Professional Carpet & Upholstery Cleaning</span>
+  </div>
+  <div class="footer-mid">
+    © 2025 Kernow Carpet Doctor · Bude, Cornwall<br>
+    +44 7383 057697
+  </div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+    <a href="https://www.facebook.com/kernowcarpetdoctor/" target="_blank">Facebook</a>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 20) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
